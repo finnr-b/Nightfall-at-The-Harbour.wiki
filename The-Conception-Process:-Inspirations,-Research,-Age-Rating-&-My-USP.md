@@ -6,14 +6,15 @@ The main USPs of my game will be the gameplay loop and low-poly graphics. The ga
 Since I will be making a first-person stealth shooter, I decided to look for similar games and their USPs. I thought what better place to start than with one of the most iconic game series, Metal Gear Solid.
 
 ## Metal Gear Solid ##
-![image](https://github.com/user-attachments/assets/6770fff8-19f6-4762-a03e-dd954644d559)
+<img width="949" alt="Screenshot 2025-05-02 113129" src="https://github.com/user-attachments/assets/d86c9003-cbb6-4683-91bc-cdc425e80ec0" />
+
 
 The Metal Gear Solid games that inspired me the most were Snake Eater, Guns of the Patriots, and Ground Zeroes/The Phantom Pain. One of the main USPs of Metal Gear Solid, especially in the series post Snake Eater, is the open 3D areas allowing players to complete objectives in any way they want. However, with my limited time, I would only have time to implement two ways to complete the game.
 
 MGS5's peak player count on Steam was 91,195. High player count shows interest in the series, although it's already a major franchise by that point, so of course people are interested in MGS. 
 
 ## Splinter Cell ## 
-![SC_logo](https://github.com/user-attachments/assets/1b068d3e-a486-4c2b-9499-26fbab7a23a6)
+![image](https://github.com/user-attachments/assets/b60062f5-4224-4bd7-b2a4-8634a0f51996)
 
 Another iconic stealth game I looked at was Splinter Cell: Chaos Theory. I liked the stealth mechanics present in Splinter Cell, particularly in Chaos Theory. Enemies are smart and aware of where Fisher is, and although I might not be able to have intelligent AI in my vertical slice, I would like to at least make some progress with the enemy AI to the point that it's fun.
 
