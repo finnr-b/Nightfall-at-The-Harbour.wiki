@@ -1,3 +1,7 @@
 ### References: ### 
 
-##  ## 
+##  ##
+
+[https://upload.wikimedia.org/wikipedia/commons/0/01/Metal_Gear_Solid_HD_Collection_Logo.png](https://upload.wikimedia.org/wikipedia/commons/0/01/Metal_Gear_Solid_HD_Collection_Logo.png)
+
+[https://cdn2.steamgriddb.com/logo/b759459d85d5c74ebd26499bbdb165e1.png](https://cdn2.steamgriddb.com/logo/b759459d85d5c74ebd26499bbdb165e1.png)
