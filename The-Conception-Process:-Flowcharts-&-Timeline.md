@@ -10,7 +10,7 @@ This flowchart details the menus across my game, including the main menu, pause 
 
 ![Flowchart](https://github.com/user-attachments/assets/a777f21c-efea-45d6-a796-efd7f2191ae9)
 
-This flowchart details the gameplay loop for my vertical slice game. I have included the stealth and combat phases. Only two gameplay phases will be in my vertical slice.
+This flowchart details the gameplay loop for my vertical slice game. I have included the stealth and combat phases. My vertical slice will have only two gameplay phases.
 
 
-![image](https://github.com/user-attachments/assets/b802a5ab-ff11-4b00-82f3-a2230b406edc)
+![image](https://github.com/user-attachments/assets/ee2593a8-b94b-4643-a959-86b6f05731c4)
