@@ -12,6 +12,8 @@ With this script, the player can do three things. The player can:
 
 * Quit the game
 
+The player will see this main menu as soon as the game opens. Here's how the script looks:
+
       using System.Collections;
       using System.Collections.Generic;
       using UnityEngine;
