@@ -1,13 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.AI;
+# The Enemy: # 
 
-public class EnemyAI : MonoBehaviour
-{
-    public NavMeshAgent agent;
-    public Transform player;
-    public LayerMask whatIsGround, whatIsPlayer;
+## The Three States Script: ## 
+
+This script allows for the enemy to patrol the area, chase after and attack the player.
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.AI;
+
+    public class EnemyAI : MonoBehaviour
+    {
+       public NavMeshAgent agent;
+       public Transform player;
+       public LayerMask whatIsGround, whatIsPlayer;
 
     // The AI Patrols...
 
@@ -43,7 +49,6 @@ public class EnemyAI : MonoBehaviour
         if (playerInSightRange && !playerInAttackRange) ChasePlayer();
         if (playerInSightRange && playerInAttackRange) AttackPlayer();
     }
-
 
     private void Patrolling()
     {
@@ -102,14 +107,16 @@ public class EnemyAI : MonoBehaviour
     }
 }
 
+## The Enemy's Weapon: ## 
 
+This script allows for the enemy to fire at the player. The bullet from their gun would damage the player for a set amount of health.
 
-using UnityEngine;
+    using UnityEngine;
 
-public class EnemyGunController : MonoBehaviour
-{
-    public GameObject bulletPrefab;
-    public Transform firePoint;
+    public class EnemyGunController : MonoBehaviour
+    {
+        public GameObject bulletPrefab;
+        public Transform firePoint;
 
     public float bulletForce = 20f;
     public float bulletDamage = 10f;
@@ -136,12 +143,15 @@ public class EnemyGunController : MonoBehaviour
 
 }
 
-using UnityEngine;
+## The Enemy's Health: ## 
 
-public class Target : MonoBehaviour
-{
-    [Header("Enemy Stats")]
-    public float health = 100f;
+This script contains the health for the enemy. When they die, the capsule representing their body and their gun despawns.
+
+    using UnityEngine;
+
+    public class Target : MonoBehaviour
+    {
+        public float health = 100f;
 
     public void TakeDamage(float amount)
     {
@@ -164,6 +174,9 @@ public class Target : MonoBehaviour
 
 }
 
+# The Player's Gun: #
+
+## Firing the Gun
 
 using System.Collections;
 using System.Collections.Generic;
@@ -277,12 +290,7 @@ public class ProjectileGun : MonoBehaviour
             bulletRb.AddForce(directionWithSpread.normalized * shootForce, ForceMode.Impulse);
         }
 
-        else
-        {
-            Debug.Log("The bullet is missing a rigidbody :|");
-        }
-
-        // This part does three things: it instantiates the muzzle flash, parents it to the attackPoint at the barrel of the pistol, and ensures it doesn't repeat by setting a muzzleFlashDuration and destorying it when the duration is over.
+        // This part does three things: it instantiates the muzzle flash, parents it to the attackPoint at the barrel of the pistol, and ensures it doesn't repeat by setting a muzzleFlashDuration and destroying it when the duration is over.
         if (muzzleFlash != null)
         {
             GameObject flashInstance = Instantiate(muzzleFlash, attackPoint.position, attackPoint.rotation);
@@ -314,7 +322,6 @@ public class ProjectileGun : MonoBehaviour
         allowInvoke = true;
     }
 
-
     private void Reload()
     {
         reloading = true;
@@ -330,6 +337,9 @@ public class ProjectileGun : MonoBehaviour
     }
 }
 
+## Bullet Damage: ## 
+
+This script ensures that the bullet fired by the player damages the enemy and despawns the bullet if it doesn't hit anything after a certain amount of time.
 
 using System.Collections;
 using System.Collections.Generic;
