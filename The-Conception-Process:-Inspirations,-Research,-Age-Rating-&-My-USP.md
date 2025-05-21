@@ -21,10 +21,9 @@ I also found inspiration in Perfect Dark and GoldenEye 007. The gameplay present
 ## Research into interest in the genre: ## 
 Although the series was already a major franchise by this point, I feel it is interesting to note that Metal Gear Solid 5 had a peak player count of 91,195 on Steam. In addition, the entire series has sold 62,400,000 copies as of December 2024. From my time spent playing the series, I think it's a smart, strategic and very influential stealth series.
 
-I also looked into Chaos Theory. Releasing in March 2005, the game had sold 2.5 million copies 
-Chaos theory sold 2.5 million copies on release, showing the demand and interest people had in the games. The game was a critical and financial success, with praise for visuals and audio production, something I can consider including in my game.
+I also looked into Chaos Theory. The game was a critical and financial success, with praise for visuals and audio production, something I can consider including in my game. Although I have never played Chaos Theory or any of the Splinter Cell games. I am intrigued by the gameplay loop and mechanics of the game. However, I will stick to taking inspiration from the audio side of things.
 
-## Further thoughts: ## 
+## Further thoughts & Age Rating: ## 
 
 The overall asset theme I will be going for is low-poly. I was pointed towards a good asset pack called the Everything Library from a game made in 2017 called Everything. There is a furnishings pack which contains 297 meshes, including shipping containers, so I would like to include some of these in my game.
 
