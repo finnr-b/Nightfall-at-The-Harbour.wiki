@@ -209,3 +209,124 @@ This screen pops up when the player dies. It gives the player the options of:
      }
 
 (For some reason, this script isn't displaying properly on this page. If you would like a proper look, please click [this link](https://github.com/finnr-b/Nightfall-at-The-Harbour/blob/main/Assets/Scripts/Menus%20%26%20Other%20Screens/GameOverScreen.cs).)
+
+# Gameplay: # 
+
+## Player: ## 
+
+### Crouching: ###
+
+This script, coupled with the player's movement, is a good combination of full control over actions that can be achieved in the game. When crouched, the player's height and movement speed decrease.
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+
+    public class Crouch : MonoBehaviour
+    {
+    public CharacterController PlayerController;
+    public float crouchSpeed, normalHeight, crouchHeight;
+    public Vector3 offset;
+    public Transform player;
+    bool crouching;
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            crouching = !crouching;
+        }
+
+        if (crouching == true)
+        {
+            PlayerController.height = PlayerController.height - crouchSpeed * Time.deltaTime;
+            if(PlayerController.height <= crouchHeight)
+            {
+                PlayerController.height = crouchHeight;
+            }
+        }
+
+        if (crouching == false)
+        {
+            PlayerController.height = PlayerController.height + crouchSpeed * Time.deltaTime;
+            if (PlayerController.height < normalHeight)
+            {
+                player.gameObject.SetActive(false);
+                player.position = player.position + offset * Time.deltaTime;
+                player.gameObject.SetActive(true);
+            }
+
+            if (PlayerController.height >= normalHeight)
+            {
+                PlayerController.height = normalHeight;
+            }
+        }
+    }
+}
+
+### Health System: ###
+
+With this health system, the character's health is properly and accurately displayed at the screen's bottom left corner. When the health reaches zero, the player is sent to the game over screen.
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.UI;
+    using UnityEngine.SceneManagement;
+    using TMPro;
+
+    public class PlayerHealth : MonoBehaviour
+    {
+        public float maxHealth = 100f;
+        public float currentHealth;
+
+        public TextMeshProUGUI healthTextDisplay;
+
+    public float debugDamageAmount = 10f;
+    public KeyCode debugDamageKey = KeyCode.F;
+
+    void Start()
+    {
+        currentHealth = maxHealth;
+        UpdateHealthUI(); // Initialize health bar
+    }
+
+    // Update is called once per frame
+    private void Update()
+    {
+        if (Input.GetKeyDown(debugDamageKey))
+        {
+            TakeDamage(debugDamageAmount);
+        }
+    }
+
+    public void TakeDamage(float amount)
+    {
+        currentHealth -= amount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth); // This makes sure the health doesn't go below 0 or above max
+
+        Debug.Log("Player took " + amount + " damage. Current Health: " + currentHealth);
+        UpdateHealthUI();
+
+        if (currentHealth <= 0f)
+        {
+            Die();
+        }
+    }
+
+    void UpdateHealthUI()
+    {
+        if (healthTextDisplay != null)
+        {
+            healthTextDisplay.text = "HP: " + Mathf.RoundToInt(currentHealth).ToString() + " / " + Mathf.RoundToInt(maxHealth).ToString();
+        }
+    }
+
+    // Take the L
+    void Die()
+    {
+        Debug.Log("You died :(");
+        SceneManager.LoadScene("GameOver");
+    }
+}
