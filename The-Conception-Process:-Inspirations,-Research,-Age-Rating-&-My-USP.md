@@ -3,7 +3,7 @@ My final goal with this project is to make a small, functioning first-person ste
 
 The main USPs of my game will be the gameplay loop and low-poly graphics. The gameplay loop I would like to have will be fun and fair, with the player being able to play either stealthily or aggressively. The low-poly graphics will be good so that nearly any PC can install and play the game with no optimisation issues.
 
-Since I will be making a first-person stealth shooter, I decided to look for similar games and their USPs. I thought what better place to start than with one of the most iconic game series, Metal Gear Solid.
+Since I will be making a first-person stealth shooter, I decided to look for similar games and their USPs. I thought what better place to start than with one of the most iconic game series of all time, Metal Gear Solid.
 
 ## Metal Gear Solid ##
 <img width="949" alt="Screenshot 2025-05-02 113129" src="https://github.com/user-attachments/assets/d86c9003-cbb6-4683-91bc-cdc425e80ec0" />
@@ -11,16 +11,20 @@ Since I will be making a first-person stealth shooter, I decided to look for sim
 
 The Metal Gear Solid games that inspired me the most were Snake Eater, Guns of the Patriots, and Ground Zeroes/The Phantom Pain. One of the main USPs of Metal Gear Solid, especially in the series post Snake Eater, is the open 3D areas allowing players to complete objectives in any way they want. However, with my limited time, I would only have time to implement two ways to complete the game.
 
-MGS5's peak player count on Steam was 91,195. High player count shows interest in the series, although it's already a major franchise by that point, so of course people are interested in MGS. 
-
 ## Splinter Cell ## 
 ![image](https://github.com/user-attachments/assets/b60062f5-4224-4bd7-b2a4-8634a0f51996)
 
 Another iconic stealth game I looked at was Splinter Cell: Chaos Theory. I liked the stealth mechanics present in Splinter Cell, particularly in Chaos Theory. Enemies are smart and aware of where Fisher is, and although I might not be able to have intelligent AI in my vertical slice, I would like to at least make some progress with the enemy AI to the point that it's fun.
 
+I also found inspiration in Perfect Dark and GoldenEye 007. The gameplay present in these games is something I would like to go for, especially during the combat phase as well.
+
+## Research into interest in the genre: ## 
+Although the series was already a major franchise by this point, I feel it is interesting to note that Metal Gear Solid 5 had a peak player count of 91,195 on Steam. In addition, the entire series has sold 62,400,000 copies as of December 2024. From my time spent playing the series, I think it's a smart, strategic and very influential stealth series.
+
+I also looked into Chaos Theory. Releasing in March 2005, the game had sold 2.5 million copies 
 Chaos theory sold 2.5 million copies on release, showing the demand and interest people had in the games. The game was a critical and financial success, with praise for visuals and audio production, something I can consider including in my game.
 
-I also found inspiration in Perfect Dark and GoldenEye 007. The gameplay present in these games is something I would like to go for, especially during the combat phase as well.
+## Further thoughts: ## 
 
 The overall asset theme I will be going for is low-poly. I was pointed towards a good asset pack called the Everything Library from a game made in 2017 called Everything. There is a furnishings pack which contains 297 meshes, including shipping containers, so I would like to include some of these in my game.
 
