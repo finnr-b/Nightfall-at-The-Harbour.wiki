@@ -50,3 +50,162 @@ The player will see this main menu as soon as the game opens. Here's how the scr
             }
         }
       }
+
+## Pause Menu: ## 
+
+The pause menu I have created can be activated by pressing Esc on the keyboard. In the menu, the player can:
+
+* Restart the level
+
+* Go back to Main Menu
+
+* Quit the game
+
+Here's how the script looks:
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.SceneManagement;
+
+    public class PauseMenu : MonoBehaviour
+    {
+	public GameObject pauseMenu;
+	public GameObject ammoCount;
+	public GameObject playerHealth;
+	public static bool isPaused;
+
+	// Start is called before the first frame update
+	void Start()
+	{
+		pauseMenu.SetActive(false);
+		ammoCount.SetActive(true);
+		playerHealth.SetActive(true);
+	}
+
+	// Update is called once per frame
+	void Update()
+	{
+		if (Input.GetKeyDown(KeyCode.Escape))
+		{
+			if (isPaused)
+			{
+				ResumeGame();
+			}
+			else
+			{
+				PauseGame();
+			}
+		}
+	}
+
+	// Hold on a minute.
+	public void PauseGame()
+	{
+		pauseMenu.SetActive(true);
+		ammoCount.SetActive(false);
+		playerHealth.SetActive(false);
+		Time.timeScale = 0f;
+		isPaused = true;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+	// Ok, back to it.
+	public void ResumeGame()
+	{
+		pauseMenu.SetActive(false);
+		ammoCount.SetActive(true);
+		playerHealth.SetActive(true);
+		Time.timeScale = 1f;
+		isPaused = false;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+	// Let me try that differently
+	public void RestartLevel()
+    {
+		Time.timeScale = 1f;
+		SceneManager.LoadScene("MainGame");
+    }
+	// Ragequit
+	public void GoToMainMenu()
+	{
+		Time.timeScale = 1f;
+		SceneManager.LoadScene("StartMenu");
+	}
+
+	// Ragequit 2
+	public void QuitGame()
+	{
+		Application.Quit();
+		Debug.Log("The application has quit.");
+	}
+    }
+
+## Controls Menu: ## 
+
+This script is short and simple. It's a menu that lets the player look at the controls and head back to the main menu:
+
+    using System.Collections;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.SceneManagement;
+
+    public class ControlsMenu : MonoBehaviour
+    {
+       public void GoToMainMenu()
+        {
+          SceneManager.LoadScene("StartMenu");
+        }
+
+    }
+
+
+## Game Over Screen: ##
+
+This screen pops up when the player dies. It gives the player the options of:
+
+* Restarting the level
+
+* Going back to Main Menu
+
+* Quitting the game
+
+     using System.Collections;
+     using System.Collections.Generic;
+     using UnityEngine;
+     using UnityEngine.SceneManagement;
+
+     public class GameOverScreen : MonoBehaviour
+     {
+        private void OnEnable()
+        {
+             Cursor.visible = true;
+             Cursor.lockState = CursorLockMode.None;
+        }
+
+        // Let's try that again.
+        public void RestartingGame()
+        {
+             SceneManager.LoadScene("MainGame");
+             Debug.Log("Player has restarted the level.");
+        }
+
+        // I give up.
+        public void GoToMainMenu()
+        {
+             SceneManager.LoadScene("StartMenu");
+             Debug.Log("Player has gone back to main menu.");
+        }
+
+        // No really, I give up.
+        public void QuitGame()
+        {
+            Application.Quit();
+            Debug.Log("The application has quit.");
+        }
+     }
+
+(For some reason, this script isn't displaying properly on this page. If you would like a proper look, please click [this link](https://github.com/finnr-b/Nightfall-at-The-Harbour/blob/main/Assets/Scripts/Menus%20%26%20Other%20Screens/GameOverScreen.cs).)
